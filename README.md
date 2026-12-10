@@ -1,5 +1,18 @@
 # silo-freebsd
 
+> **Archived 2026-12-10.**
+>
+> The vendor workaround this repository exists for is no longer needed.
+> Upstream `Silo-Server/silo-server` deleted its nested module
+> `internal/compat/zishang520-webtransport-go` and dropped the matching local
+> `replace` directive in commit `57a9110` (2026-12-10), so the Go module proxy
+> can serve the complete dependency set. The FreeBSD `multimedia/silo` port
+> now fetches dependencies with `GO_MODULE` and ships no vendor distfile.
+>
+> The repository is kept read-only for reference: it records how the vendor
+> tree was produced and published. No further releases will be published, and
+> the instructions below describe the workflow as it was.
+
 Helper repository for the FreeBSD `multimedia/silo` port
 (package `silo-server`).
 
@@ -62,6 +75,11 @@ why the example uses `go127`. Check the ref's `go.mod` again after every pin
 bump instead of copying this version forward.
 
 ## Updating the FreeBSD port
+
+_Historical as of 2026-12-10: step 2 and the vendor-related lines in step 3 no
+longer apply. The port now sets `GO_MODULE`, keeps `DISTFILES= go.mod`, and
+needs only the `DISTVERSION`/`GH_TAGNAME` bump, the frontend manifests and
+`make makesum`._
 
 The `multimedia/silo` port pins exactly one silo-server commit. To move it to a
 newer one:
